@@ -1,0 +1,5 @@
+1. What is the aim of this practical?
+2. Why is TCP used here, and what does connect(), listen() and accept() do?
+3. Why must the angle be converted from degrees to radians?
+4. Why is tan 90 undefined, and how does the server handle it?
+5. What are the limitations (one request per run, one client at a time)?

@@ -1,0 +1,5 @@
+1. What is the aim of this practical?
+2. Why is TCP used here, and what does connect(), listen() and accept() do?
+3. What message format do the client and server agree on?
+4. How does the server handle division by zero and a wrong operator?
+5. What are the limitations (one request per run, one client at a time)?

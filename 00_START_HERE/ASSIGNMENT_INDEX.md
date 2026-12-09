@@ -1,4 +1,4 @@
-# Assignment Index (Q1–Q25)
+# Assignment Index (Q1–Q27)
 
 | Q | Assignment | Folder | Code |
 |---|---|---|---|
@@ -27,3 +27,5 @@
 | 23 | Wireshark packet formats | `Q23_Wireshark_Packet_Analysis/` | main.cpp |
 | 24 | VLSM | `Q24_VLSM_Variable_Length_Subnetting/` | main.cpp |
 | 25 | Ethernet frame analysis | `Q25_Ethernet_Frame_Analysis/` | main.cpp |
+| 26 | TCP arithmetic calculator | `Q26_TCP_Arithmetic_Calculator/` | server.cpp, client.cpp |
+| 27 | TCP trigonometry calculator | `Q27_TCP_Trigonometry_Calculator/` | server.cpp, client.cpp |
