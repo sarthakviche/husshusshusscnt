@@ -1,0 +1,5 @@
+1. What is the aim of this practical?
+2. Explain the main algorithm/protocol used.
+3. What are the important inputs and outputs?
+4. What assumptions does this implementation make?
+5. What are the limitations of this demonstration?

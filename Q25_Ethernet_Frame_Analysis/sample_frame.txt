@@ -1,0 +1,5 @@
+Hex bytes transcribed from the Q25 image (offset labels omitted):
+00 15 6d c4 27 4b 54 04 a6 3c ed 2b 08 00 45 00
+00 28 3e 84 40 00 80 06 9b d2 c0 a8 03 26 65 37
+00 96 2a c4 73 00 50 85 44 21 dc 26 68 36 1f 50 11
+00 30 3f 85 67 0f 00 00
