@@ -2,6 +2,7 @@
 #include <vector>
 #include <limits>
 #include <queue>
+#include <tuple>
 using namespace std;
 const int INF=1e9;
 void dijkstra(const vector<vector<int>>&g,int src){
@@ -15,8 +16,8 @@ void dijkstra(const vector<vector<int>>&g,int src){
 }
 void bellmanFord(int n,const vector<tuple<int,int,int>>&edges,int src){
  vector<int>d(n,INF);d[src]=0;
- for(int i=1;i<n;++i){bool changed=false;for(auto [u,v,w]:edges)if(d[u]!=INF&&d[v]>d[u]+w)d[v]=d[u]+w,changed=true;if(!changed)break;}
- for(auto [u,v,w]:edges)if(d[u]!=INF&&d[v]>d[u]+w){cout<<"Negative-weight cycle detected.\n";return;}
+ for(int i=1;i<n;++i){bool changed=false;for(auto&e:edges){int u=get<0>(e),v=get<1>(e),w=get<2>(e);if(d[u]!=INF&&d[v]>d[u]+w)d[v]=d[u]+w,changed=true;}if(!changed)break;}
+ for(auto&e:edges){int u=get<0>(e),v=get<1>(e),w=get<2>(e);if(d[u]!=INF&&d[v]>d[u]+w){cout<<"Negative-weight cycle detected.\n";return;}}
  cout<<"Bellman-Ford/RIP distances from "<<src<<":\n";for(int i=0;i<n;++i)cout<<"to "<<i<<": "<<(d[i]==INF?-1:d[i])<<'\n';
 }
 int main(){

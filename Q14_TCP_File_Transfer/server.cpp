@@ -23,7 +23,7 @@ int main(){
  uint16_t nameLenNet;uint64_t sizeNet;
  if(!recvAll(c,&nameLenNet,sizeof(nameLenNet))){std::cerr<<"Header error\n";return 1;}
  uint16_t nameLen=ntohs(nameLenNet);if(nameLen==0||nameLen>200){std::cerr<<"Invalid filename length\n";return 1;}
- std::string name(nameLen,'\0');if(!recvAll(c,name.data(),nameLen)||!recvAll(c,&sizeNet,sizeof(sizeNet))){std::cerr<<"Header error\n";return 1;}
+ std::string name(nameLen,'\0');if(!recvAll(c,&name[0],nameLen)||!recvAll(c,&sizeNet,sizeof(sizeNet))){std::cerr<<"Header error\n";return 1;}
  uint64_t size=ntohll(sizeNet);
  std::string safe="received_"+name.substr(name.find_last_of("/\\")==std::string::npos?0:name.find_last_of("/\\")+1);
  std::ofstream out(safe,std::ios::binary);if(!out){std::cerr<<"Cannot create output\n";return 1;}

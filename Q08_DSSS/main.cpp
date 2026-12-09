@@ -7,12 +7,14 @@ int main(){
     cout<<"Enter spreading code bits (e.g. 101): ";cin>>chips;
     if(data.find_first_not_of("01")!=string::npos || chips.empty() ||
        chips.find_first_not_of("01")!=string::npos){cout<<"Binary input required\n";return 1;}
-    cout<<"Spread sequence: ";
-    for(char b:data) for(char c:chips) cout<<((b-'0')^(c-'0'));
+    string spread;
+    for(char b:data) for(char c:chips) spread += char('0' + ((b-'0')^(c-'0')));
+    cout<<"Spread sequence: "<<spread;
     cout<<"\nRecovered data: ";
     for(size_t i=0;i<data.size();++i){
         int ones=0;
-        for(char c:chips) ones+=((data[i]-'0')^(c-'0'));
+        // de-spread: XOR received chips with the same spreading code, then majority vote
+        for(size_t j=0;j<chips.size();++j) ones+=((spread[i*chips.size()+j]-'0')^(chips[j]-'0'));
         cout<<(ones*2 >= (int)chips.size() ? '1':'0');
     }
     cout<<'\n';

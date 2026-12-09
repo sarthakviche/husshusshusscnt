@@ -3,12 +3,13 @@
 #include <sstream>
 #include <vector>
 #include <string>
+#include <cctype>
 using namespace std;
 int main(){
  cout<<"Enter packet bytes as hex pairs separated by spaces (Ethernet frame, minimum 14 bytes):\n";
  string line;getline(cin,line);if(line.empty())getline(cin,line);
  stringstream ss(line);vector<unsigned char>b;string h;
- while(ss>>h){try{unsigned int x;stringstream hs;hs<<hex<<h;hs>>x;if(x>255||h.size()!=2)throw 1;b.push_back((unsigned char)x);}catch(...){cout<<"Invalid hex byte: "<<h<<'\n';return 1;}}
+ while(ss>>h){if(h.size()!=2||!isxdigit((unsigned char)h[0])||!isxdigit((unsigned char)h[1])){cout<<"Invalid hex byte: "<<h<<'\n';return 1;}b.push_back((unsigned char)stoi(h,nullptr,16));}
  if(b.size()<14){cout<<"Frame too short for Ethernet II header\n";return 1;}
  auto mac=[&](int p){for(int i=0;i<6;++i){if(i)cout<<":";cout<<hex<<setw(2)<<setfill('0')<<(int)b[p+i];}cout<<dec;};
  cout<<"Ethernet destination MAC: ";mac(0);cout<<"\nEthernet source MAC: ";mac(6);

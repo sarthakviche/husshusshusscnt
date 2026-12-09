@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstring>
 #include <fstream>
+#include <string>
 #include <iostream>
 #include <vector>
 struct Header{uint32_t seq,total;};
